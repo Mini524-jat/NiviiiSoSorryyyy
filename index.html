@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter From My Heart ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f6deda, #f8e9df, #eacbd0);
+    font-family: 'Playfair Display', serif;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Background decoration */
+
+.background-heart {
+    position: fixed;
+    font-size: 22px;
+    opacity: 0.3;
+    pointer-events: none;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(110vh) rotate(0deg);
+    }
+    to {
+        transform: translateY(-20vh) rotate(360deg);
+    }
+}
+
+/* Book */
+
+.book-container {
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+    z-index: 2;
+}
+
+.book {
+    position: relative;
+    width: 100%;
+    min-height: 640px;
+    background: #fffaf0;
+    border-radius: 8px 18px 18px 8px;
+    box-shadow: 0 25px 70px rgba(91, 53, 55, 0.25);
+    border-left: 10px solid #9b626c;
+    overflow: hidden;
+}
+
+/* Pages */
+
+.page {
+    min-height: 640px;
+    padding: 45px 34px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #fffaf0;
+    background-image:
+        radial-gradient(#d5b9a8 0.6px, transparent 0.6px);
+    background-size: 20px 20px;
+    animation: pageOpen 0.65s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes pageOpen {
+    from {
+        opacity: 0;
+        transform: translateX(25px) rotateY(-5deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotateY(0);
+    }
+}
+
+/* Cover */
+
+.cover {
+    background: linear-gradient(145deg, #a76e78, #774b5a);
+    color: #fff5e9;
+    border: 9px double #e9c9a5;
+    outline: 1px solid #e9c9a5;
+    outline-offset: -17px;
+}
+
+.cover h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(45px, 12vw, 62px);
+    line-height: 1.2;
+    margin: 22px 0;
+    font-weight: 600;
+}
+
+.cover p {
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: 2px;
+}
+
+.cover .subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    letter-spacing: 0;
+}
+
+/* Text */
+
+h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 43px;
+    font-weight: 600;
+    color: #a45f70;
+    margin: 12px 0 25px;
+}
+
+.message {
+    color: #66514c;
+    font-size: 15px;
+    line-height: 2.05;
+    white-space: pre-line;
+}
+
+.flower {
+    font-size: 43px;
+    margin-bottom: 10px;
+}
+
+.heart {
+    font-size: 36px;
+    margin: 22px 0;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+.small-text {
+    color: #b07b7c;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 28px;
+}
+
+.quote {
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    color: #a45f70;
+    line-height: 1.7;
+    margin-top: 22px;
+}
+
+/* Special pages */
+
+.final-page {
+    background: linear-gradient(145deg, #fff1eb, #f8e0e2);
+}
+
+.final-page h2 {
+    font-size: 48px;
+}
+
+.final-quote {
+    font-family: 'Dancing Script', cursive;
+    color: #925b69;
+    font-size: 26px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+/* Navigation */
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+button {
+    padding: 13px 22px;
+    border: none;
+    background: #925c6a;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #704451;
+    transform: translateY(-3px);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#pageNumber {
+    color: #815a61;
+    font-size: 13px;
+}
+
+/* Bottom message */
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #986c70;
+    font-family: 'Dancing Script', cursive;
+    font-size: 21px;
+}
+
+/* Floating hearts */
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 10;
+    animation: rise linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+
+@media(max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .book {
+        min-height: 590px;
+    }
+
+    .page {
+        min-height: 590px;
+        padding: 35px 23px;
+    }
+
+    .message {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    h2 {
+        font-size: 37px;
+    }
+
+    button {
+        padding: 12px 17px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="book-container">
+
+    <div class="book">
+
+        <!-- PAGE 1 : COVER -->
+
+        <section class="page cover active">
+
+            <div style="font-size:55px;">🌷</div>
+
+            <p>A LITTLE BOOK MADE WITH LOVE</p>
+
+            <h1>A Letter<br>From My Heart</h1>
+
+            <p class="subtitle">
+                I'm Truly Sorry
+            </p>
+
+            <div class="heart">♡</div>
+
+            <p>
+                SOME WORDS I COULDN'T SAY<br>
+                SO I PUT THEM IN THIS BOOK
+            </p>
+
+            <div style="font-size:35px; margin-top:30px;">
+                ✨
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 2 -->
+
+        <section class="page">
+
+            <div class="flower">🥺</div>
+
+            <h2>I Know I Hurt You</h2>
+
+            <p class="message">
+I know I've hurt you, and honestly,
+that is something I deeply regret.
+
+I may not have realized how much
+my actions would affect you at that
+moment, but that doesn't change
+the fact that I caused you pain.
+
+I've been thinking about it, and
+I wish I had handled things differently.
+
+I wish I had been more careful
+with your feelings.
+
+I'm truly sorry.
+            </p>
+
+            <div class="small-text">
+                A SINCERE APOLOGY ♡
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 3 -->
+
+        <section class="page">
+
+            <div class="flower">💌</div>
+
+            <h2>My Intentions Were Never to Hurt You</h2>
+
+            <p class="message">
+I want you to know that hurting you
+was never my intention.
+
+But I've come to understand
+something important:
+
+Even when we don't mean to hurt
+someone, our actions can still
+leave wounds.
+
+I cannot use my intentions
+as an excuse for what I did.
+
+I should have thought before acting.
+I should have understood how my
+behaviour might make you feel.
+
+And I am genuinely sorry that I didn't.
+            </p>
+
+            <div class="heart">❤️</div>
+
+        </section>
+
+
+        <!-- PAGE 4 -->
+
+        <section class="page">
+
+            <div class="flower">🌸</div>
+
+            <h2>I Should Have Known Better</h2>
+
+            <p class="message">
+Sometimes we realize the value
+of our actions only after seeing
+how much they have affected someone.
+
+I wish I had paused for a moment
+before doing the things that hurt you.
+
+I wish I had been more understanding,
+more thoughtful, and more careful.
+
+You didn't deserve to be hurt
+because of my mistakes.
+
+If I could go back and change
+those moments, I honestly would.
+            </p>
+
+            <div class="small-text">
+                IF ONLY I HAD DONE BETTER
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 5 -->
+
+        <section class="page">
+
+            <div class="flower">🫶</div>
+
+            <h2>You Never Deserved This</h2>
+
+            <p class="message">
+You never deserved to feel hurt,
+disappointed, or unimportant
+because of me.
+
+Your feelings mattered, even when
+I failed to understand them.
+
+I am sorry if my actions made you
+question your place in my life
+or made you feel that you weren't valued.
+
+Because you are important,
+and I should have treated your feelings
+with the care they deserved.
+            </p>
+
+            <div class="heart">♡</div>
+
+        </section>
+
+
+        <!-- PAGE 6 -->
+
+        <section class="page">
+
+            <div class="flower">🦋</div>
+
+            <h2>I Can't Undo What Happened</h2>
+
+            <p class="message">
+I wish I could turn back time.
+
+I wish I could take back every action
+that caused you pain and replace
+those moments with better ones.
+
+But I know life doesn't work that way.
+
+I cannot erase what happened,
+and I cannot expect you to forget it
+just because I'm apologizing.
+
+All I can do now is accept my mistake
+and learn from it.
+            </p>
+
+            <div class="small-text">
+                SOME THINGS CAN'T BE UNDONE
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 7 -->
+
+        <section class="page">
+
+            <div class="flower">🌻</div>
+
+            <h2>I'm Not Making Excuses</h2>
+
+            <p class="message">
+I'm not writing this to defend myself.
+
+I'm not writing this to make you
+feel guilty or to force you to forgive me.
+
+I'm writing because I know I was wrong,
+and I don't want to pretend otherwise.
+
+You have every right to feel
+what you feel.
+
+You deserve an apology that comes
+with honesty, responsibility,
+and changed actions.
+            </p>
+
+            <div class="heart">❤️</div>
+
+        </section>
+
+
+        <!-- PAGE 8 -->
+
+        <section class="page">
+
+            <div class="flower">🌷</div>
+
+            <h2>I Wish You Knew</h2>
+
+            <p class="message">
+I wish you knew how genuinely
+sorry I am.
+
+I wish you knew that I never wanted
+to become a reason for your sadness.
+
+It hurts to know that someone
+who never deserved this pain
+had to experience it because of my actions.
+
+If only I had understood things sooner.
+
+If only I had been more careful.
+
+I am sorry for every moment
+I made you feel hurt.
+            </p>
+
+        </section>
+
+
+        <!-- PAGE 9 -->
+
+        <section class="page">
+
+            <div class="flower">🕊️</div>
+
+            <h2>I Want to Become Better</h2>
+
+            <p class="message">
+I know that words alone cannot
+fix everything.
+
+I don't want to be someone who
+keeps making mistakes and then
+simply says sorry.
+
+I want to learn.
+
+I want to understand where I went wrong
+and make sure my actions reflect
+the lessons I've learned.
+
+Not just for this moment,
+but because I genuinely want
+to become a better person.
+            </p>
+
+            <div class="small-text">
+                ACTIONS MATTER MORE THAN WORDS
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 10 -->
+
+        <section class="page">
+
+            <div class="flower">🌸</div>
+
+            <h2>Take Your Time</h2>
+
+            <p class="message">
+I won't ask you to forget everything
+overnight.
+
+I won't ask you to act like
+nothing happened.
+
+If you need time, take it.
+
+If you need space, I'll respect that.
+
+Your feelings are important,
+and I don't want my apology to become
+another reason for you to feel pressured.
+
+I just hope that someday,
+when your heart feels ready,
+we can talk again.
+            </p>
+
+            <div class="heart">🤍</div>
+
+        </section>
+
+
+        <!-- PAGE 11 : FINAL -->
+
+        <section class="page final-page">
+
+            <div class="flower">❤️</div>
+
+            <h2>One Last Sorry</h2>
+
+            <p class="message">
+If I could leave you with just one
+message, it would be this:
+
+I'm sorry for hurting you.
+
+I'm sorry for not thinking about
+how my actions would affect you.
+
+I'm sorry for the moments when
+I should have understood you better
+but didn't.
+
+I never wanted to hurt you,
+but I know that I did.
+
+And I take responsibility for that.
+            </p>
+
+            <div class="heart">❤️</div>
+
+            <p class="final-quote">
+"If I could rewrite one thing in my life,
+I wouldn't rewrite our memories.
+I'd rewrite the moments where
+my actions hurt you."
+            </p>
+
+            <h2 style="margin-top:20px;">
+                I'm Truly Sorry.
+            </h2>
+
+            <p class="small-text">
+                WITH A GENUINELY SORRY HEART ♡
+            </p>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <div class="controls">
+
+        <button id="prev" onclick="changePage(-1)" disabled>
+            ← Previous
+        </button>
+
+        <span id="pageNumber">1 / 11</span>
+
+        <button id="next" onclick="changePage(1)">
+            Next →
+        </button>
+
+    </div>
+
+    <div class="footer">
+        Made with a little love & a lot of regret ♡
+    </div>
+
+</div>
+
+
+<script>
+
+// Page navigation
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll('.page');
+
+const prevButton = document.getElementById('prev');
+const nextButton = document.getElementById('next');
+const pageNumber = document.getElementById('pageNumber');
+
+
+function showPage() {
+
+    pages.forEach((page, index) => {
+
+        page.classList.toggle(
+            'active',
+            index === currentPage
+        );
+
+    });
+
+    prevButton.disabled = currentPage === 0;
+
+    nextButton.disabled =
+        currentPage === pages.length - 1;
+
+    pageNumber.textContent =
+        `${currentPage + 1} / ${pages.length}`;
+
+}
+
+
+function changePage(direction) {
+
+    currentPage += direction;
+
+    if (currentPage < 0) {
+        currentPage = 0;
+    }
+
+    if (currentPage >= pages.length) {
+        currentPage = pages.length - 1;
+    }
+
+    showPage();
+
+}
+
+
+// Keyboard navigation
+
+document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'ArrowRight') {
+        changePage(1);
+    }
+
+    if (event.key === 'ArrowLeft') {
+        changePage(-1);
+    }
+
+});
+
+
+// Floating hearts
+
+function createHeart() {
+
+    const heart = document.createElement('div');
+
+    heart.className = 'floating';
+
+    const symbols = ['♡', '♥', '💕', '🌸', '✨'];
+
+    heart.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize =
+        (15 + Math.random() * 22) + 'px';
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+
+}
+
+setInterval(createHeart, 800);
+
+
+// Initialize
+
+showPage();
+
+</script>
+
+</body>
+</html>
